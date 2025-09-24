@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>🎂✨❤️Felizzz 19❤️✨🎂</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background: #0d0d0d;
+      color: white;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow: hidden;
+      position: relative;
+    }
+    h1 {
+      text-align: center;
+      font-size: 3.5em;
+      font-family: 'Brush Script MT', cursive;
+      margin-top: 40px;
+      cursor: pointer;
+      position: relative;
+      z-index: 10;
+      color: #ff1a1a; /* 🔥 Rojo pasión */
+    }
+    h1::after {
+      content: "";
+      display: block;
+      width: 200px;
+      height: 3px;
+      background: #ffcc00;
+      margin: 10px auto;
+    }
+    /* 🎂 Contenedor con las 19 tortas */
+    .tortas {
+      position: absolute;
+      top: 140px; /* justo debajo del título */
+      left: 50%;
+      transform: translateX(-50%);
+      display: grid;
+      grid-template-columns: repeat(7, auto); /* varias filas */
+      gap: 10px;
+      justify-content: center;
+      z-index: 5;
+    }
+    .tortas span {
+      font-size: 2.2em;
+    }
+    .edad {
+      position: absolute;
+      right: 5%;
+      top: 40%;
+      transform: translateY(-50%);
+      font-size: 1em;
+      max-width: 350px;
+      text-align: right;
+      line-height: 1.4em;
+      color: #ffcc00;
+    }
+    .mensaje {
+      position: absolute;
+      top: 18%;
+      left: 5%;
+      font-size: 0.75em;   /* 🔹 Letra más pequeña */
+      max-width: 500px;    /* 🔹 Más ancho */
+      line-height: 1.3em;  /* 🔹 Menos espacio entre líneas */
+      text-align: left;
+      white-space: pre-line;
+    }
+    .emoji {
+      position: absolute;
+      font-size: 2em;
+      animation: caer 5s linear infinite;
+    }
+    @keyframes caer {
+      0% { top: -10%; opacity: 1; }
+      100% { top: 110%; opacity: 0; }
+    }
+    canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <h1 id="titulo">🎂✨❤️FELIZZZZ CUMPLEEEEEE❤️✨🎂</h1>
+
+  <!-- 🎂 19 tortas en el centro, en varias filas -->
+  <div class="tortas">
+    <span>🎂</span><span>🎂</span><span>🎂</span><span>🎂</span><span>🎂</span><span>🎂</span><span>🎂</span>
+    <span>🎂</span><span>🎂</span><span>🎂</span><span>🎂</span><span>🎂</span><span>🎂</span><span>🎂</span>
+    <span>🎂</span><span>🎂</span><span>🎂</span><span>🎂</span><span>🎂</span>
+  </div>
+
+  <!-- Texto de la derecha -->
+  <div class="edad">
+    ❤️🎊🎁🎉 HAPPY BIRTHDAY 🎉🎁🎊❤️ <br>
+    ✨❤️MY PRINCESS - MY QUEEN - MY HEAVEN <br>
+    MY LIFE - MY HEART - MY LOVE - MY EVERYTHING - MI TERRONCITO DE AZÚCAR❤️✨ 
+  </div>
+
+  <!-- Mensaje romántico a la izquierda -->
+  <div class="mensaje">
+✨❤️FELIZZZZ CUMPLEAÑOSSSSSS❤️✨  
+Ya estas vieja xdd naaaaa mentira xdd  
+El día de hoy es un día muy especial para ambos ya que  
+nosotros somos dos en uno my love ❤️, espero que este día la  
+pases super bien, super bonito, con mucha alegría mi amor.  
+
+Se que este detalle no es mucho, se que te puedo llegar a dar más mi amor  
+pero ya sabes por la situación que estoy pasando que no es tan agradable  
+pero este detalle va con mucho amor mi amor, porque enserio, Te amo mucho ❤️  
+
+Este es la primera vez que vamos a pasar por una situación como esta amor,  
+que emoción, es la primera mas no la última ya que faltan muchas mas fechas  
+que tenemos que pasarla juntos ❤️✨  
+
+Te amo muchisisiisisisisisisisisismo mi amorzitoo ❤️  
+Sigue cuidándote bastante porfi que nada te tiene que pasar,  
+sigue esforzándote día a día en tus estudios, en tu casa, con ayudarle a tu mamá.  
+
+Eres mi niñita preciosa de hermosos ojitos, hermoso todo mi amor ❤️  
+Te amo tanto mi amor, quiero todo solo contigo mi amorzito ❤️  
+
+✨❤️TE AMO MUCHIIIIIII 23/12/2024❤️✨
+  </div>
+  
+  <canvas id="fireworks"></canvas>
+
+  <script>
+    // 🎂 Emojis que caen
+    const emojis = ["🎂","🎉","🎁","🍰","🎊","🥳","🍾","❤️"];
+    function crearEmoji() {
+      const emoji = document.createElement("div");
+      emoji.classList.add("emoji");
+      emoji.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+      emoji.style.left = Math.random() * 100 + "vw";
+      emoji.style.animationDuration = (3 + Math.random() * 2) + "s";
+      document.body.appendChild(emoji);
+      setTimeout(() => emoji.remove(), 5000);
+    }
+    setInterval(crearEmoji, 500);
+
+    // 🎆 Fuegos artificiales con canvas
+    const canvas = document.getElementById("fireworks");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    function random(min, max) {
+      return Math.random() * (max - min) + min;
+    }
+
+    class Firework {
+      constructor(x, y) {
+        this.x = x;
+        this.y = y;
+        this.particles = [];
+        for (let i = 0; i < 100; i++) {
+          this.particles.push({
+            x: x,
+            y: y,
+            angle: Math.random() * 2 * Math.PI,
+            speed: random(2, 5),
+            radius: 2,
+            alpha: 1
+          });
+        }
+      }
+      update() {
+        this.particles.forEach(p => {
+          p.x += Math.cos(p.angle) * p.speed;
+          p.y += Math.sin(p.angle) * p.speed;
+          p.alpha -= 0.01;
+        });
+      }
+      draw(ctx) {
+        this.particles.forEach(p => {
+          if (p.alpha > 0) {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${Math.floor(random(100,255))},${Math.floor(random(100,255))},${Math.floor(random(100,255))},${p.alpha})`;
+            ctx.fill();
+          }
+        });
+      }
+    }
+
+    let fireworks = [];
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      fireworks.forEach((f, i) => {
+        f.update();
+        f.draw(ctx);
+        if (f.particles.every(p => p.alpha <= 0)) {
+          fireworks.splice(i, 1);
+        }
+      });
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    // Click en el título -> Explosión de fuegos artificiales
+    document.getElementById("titulo").addEventListener("click", e => {
+      fireworks.push(new Firework(e.clientX, e.clientY));
+    });
+
+    // Ajustar canvas al tamaño de la ventana
+    window.addEventListener("resize", () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+  </script>
+</body>
+</html>
